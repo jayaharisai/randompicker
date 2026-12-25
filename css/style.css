@@ -1,0 +1,466 @@
+:root {
+  --paper: #fffaec;
+  --rule: #a9c6e8;
+  --margin: #e8908c;
+  --ink: #1d2f6f;
+  --coral: #e2472f;
+  --line: 46px; /* height of one ruled line */
+  --hand: 'Caveat', 'Bradley Hand', 'Noteworthy', cursive;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(#40307e, #ec5a7c 34%, #ffb765 50%, #f58d6c 51%, #2c4690 68%, #6d4430 69%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+#pot {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Layout ---------- */
+
+/* Side by side: laptops, monitors, and anything held sideways. */
+.layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+#papers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+#papers:active {
+  cursor: grabbing;
+}
+
+.panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 72px 32px 32px;
+}
+
+/* ---------- Notepad ---------- */
+
+.pad {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 400px;
+  max-height: 100%;
+  padding: 34px 20px 14px 54px;
+  background:
+    radial-gradient(circle at 50% 14px, rgba(40, 20, 30, 0.6) 0 5px, transparent 6px) 0 0 / 28px 28px repeat-x,
+    linear-gradient(90deg, transparent 42px, var(--margin) 42px 44px, transparent 44px),
+    var(--paper);
+  border-radius: 6px 6px 10px 10px;
+  box-shadow: 0 1px 0 #e7dcc0, 0 4px 0 -1px #fff6df, 0 5px 0 -1px #dccfae, 0 24px 50px rgba(20, 5, 30, 0.4);
+  transform: rotate(0.6deg);
+}
+
+h1 {
+  font: 700 2.2rem/1.2 var(--hand);
+}
+
+#inputs {
+  flex: 0 1 auto;
+  min-height: var(--line);
+  margin: 0 -20px 0 -54px;
+  padding: 0 20px 0 54px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  height: var(--line);
+  margin: 0 -20px 0 -54px;
+  padding: 0 14px 0 54px;
+  border-bottom: 1px solid var(--rule);
+  animation: write 0.25s ease-out;
+}
+
+@keyframes write {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 1.6rem/1 var(--hand);
+  text-overflow: ellipsis;
+}
+
+input::placeholder {
+  color: #67719a;
+  opacity: 1;
+}
+
+.row:focus-within {
+  border-bottom-color: var(--coral);
+  box-shadow: 0 1px 0 var(--coral);
+}
+
+button {
+  font: 600 1rem/1 system-ui, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 3px solid #2f7de0;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.remove {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--coral);
+  font-size: 1.5rem;
+}
+
+#add {
+  flex: none;
+  align-self: center;
+  width: 46px;
+  height: 46px;
+  margin: 12px 0;
+  border: 2px dashed var(--ink);
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+#submit {
+  flex: none;
+  height: 50px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--coral);
+  color: #fff;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 0 #a52c1a;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+#submit:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #a52c1a;
+}
+
+@media (hover: hover) {
+  .remove:hover:not(:disabled) { background: #fde3dc; }
+  #add:hover:not(:disabled) { background: #e8eefc; }
+  #submit:hover:not(:disabled) { background: #ec553c; }
+}
+
+#status {
+  flex: none;
+  min-height: 34px;
+  padding-top: 10px;
+  text-align: center;
+  font: 500 1.25rem/1.2 var(--hand);
+}
+
+/* ---------- Day, sunset, night, sound ---------- */
+
+.tools {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 26px;
+  background: rgba(24, 14, 46, 0.62);
+}
+
+.tools button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+}
+
+.tools button[aria-pressed='true'] {
+  background: #ffd166;
+  color: #2b1840;
+}
+
+.tools svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#sound[aria-pressed='true'] .mute,
+#sound[aria-pressed='false'] .waves {
+  display: none;
+}
+
+/* ---------- The winner's note ---------- */
+
+.winner {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow: auto;
+  background: rgba(20, 10, 40, 0.38);
+  animation: dim 0.4s;
+}
+
+.winner[hidden] {
+  display: none;
+}
+
+/* A torn-out page of a ruled notebook. */
+.note {
+  position: relative;
+  width: min(440px, 100%);
+  padding: 40px 24px 24px 58px;
+  background:
+    linear-gradient(90deg, transparent 42px, var(--margin) 42px 44px, transparent 44px),
+    repeating-linear-gradient(var(--paper) 0 39px, var(--rule) 39px 40px);
+  box-shadow: 0 24px 70px rgba(10, 0, 30, 0.5);
+  font-family: var(--hand);
+  transform: rotate(-2deg);
+  animation: unfold 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+.note::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--creases);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.note-title {
+  font-size: 1.7rem;
+  line-height: 40px;
+}
+
+.note-name {
+  font-size: clamp(2.6rem, 11vw, 4rem);
+  font-weight: 700;
+  line-height: 80px;
+  overflow-wrap: anywhere;
+}
+
+.note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.note-actions button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.note-actions .quiet {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@keyframes dim {
+  from { opacity: 0; }
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: perspective(600px) rotateX(-85deg) scale(0.3);
+  }
+}
+
+.burst {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.burst i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 14px;
+}
+
+/* ---------- Other screens ---------- */
+
+/* Upright phones and tablets: bowl on top, notepad below. */
+@media (max-aspect-ratio: 1/1) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 54fr) minmax(0, 46fr);
+  }
+
+  .panel {
+    align-items: flex-start;
+    padding: 0 16px max(14px, env(safe-area-inset-bottom));
+  }
+
+  .pad {
+    max-width: 520px;
+  }
+}
+
+/* Small phones, or phones held sideways: everything a little tighter. */
+@media (max-width: 480px), (max-height: 520px) {
+  :root {
+    --line: 44px;
+  }
+
+  .panel {
+    padding-inline: 12px;
+  }
+
+  .pad {
+    padding-top: 28px;
+    padding-bottom: 8px;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  input::placeholder {
+    font-size: 1.2rem;
+  }
+
+  /* The plus sits beside Submit, which leaves more room for names. */
+  #add {
+    align-self: flex-start;
+    margin: 10px 0 -46px;
+  }
+
+  #submit {
+    height: 46px;
+    margin-left: 58px;
+  }
+
+  #status {
+    min-height: 28px;
+    padding-top: 6px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .panel {
+    padding-top: 72px;
+    padding-bottom: 10px;
+  }
+
+  h1 {
+    display: none;
+  }
+}
+
+/* Big monitors and TVs. */
+@media (min-width: 1900px) and (min-height: 1000px) {
+  :root {
+    --line: 56px;
+  }
+
+  .pad {
+    max-width: 520px;
+  }
+
+  h1 {
+    font-size: 2.8rem;
+  }
+
+  input {
+    font-size: 2rem;
+  }
+
+  #status {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .note,
+  .winner {
+    animation: none;
+  }
+}
